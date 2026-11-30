@@ -90,6 +90,11 @@
         src: neomutt/mbsync.timer
         dest: "~/.config/systemd/user/"
 
+    - name: Setup notmuch service
+      ansible.builtin.copy:
+        src: neomutt/notmuch.service
+        dest: "~/.config/systemd/user/"
+
     - name: Reload mbysnc systemd user units
       ansible.builtin.systemd:
         daemon_reload: true
@@ -117,6 +122,24 @@
       ansible.builtin.copy:
         src: caldav/vdirsyncer
         dest: "~/.vdirsyncer/config"
+    - name: Setup vdirsyncer service
+      ansible.builtin.copy:
+        src: caldav/vdirsyncer.service
+        dest: "~/.config/systemd/user/"
+    - name: Setup vdirsyncer timer
+      ansible.builtin.copy:
+        src: caldav/vdirsyncer.timer
+        dest: "~/.config/systemd/user/"
+    - name: Reload vdirsyncer systemd user units
+      ansible.builtin.systemd:
+        daemon_reload: true
+        scope: user
+    - name: Enable and start vdirsyncer timer
+      ansible.builtin.systemd:
+        name: vdirsyncer.timer
+        enabled: true
+        state: started
+        scope: user
     - name: Setup todoman
       ansible.builtin.copy:
         src: caldav/todoman.py

@@ -1,0 +1,7 @@
+[Unit]
+Description=Sync calendars and contacts with vdirsyncer
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/vdirsyncer --quiet sync
+RemainAfterExit=false

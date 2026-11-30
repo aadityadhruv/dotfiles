@@ -1,0 +1,9 @@
+[Unit]
+Description=Index mail with notmuch
+After=mbsync.service
+Wants=mbsync.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notmuch new
+RemainAfterExit=false
