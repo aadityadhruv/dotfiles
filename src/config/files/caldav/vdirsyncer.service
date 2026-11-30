@@ -3,5 +3,5 @@ Description=Sync calendars and contacts with vdirsyncer
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/vdirsyncer --quiet sync
+ExecStart=/usr/bin/vdirsyncer sync
 RemainAfterExit=false
